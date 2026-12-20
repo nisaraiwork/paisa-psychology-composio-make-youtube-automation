@@ -41,6 +41,13 @@ Subtitles are timed by estimate (text length vs audio length). For exact word ti
 ## 6. Make.com + Composio route (no server)
 See `docs/MAKE_SCENARIOS.md`.
 
+### Claude Code MCP
+The repository includes a project-level Claude Code MCP entry at `.mcp.json`
+for the Composio endpoint. Open this repository with Claude Code, trust the
+project configuration when prompted, then run `/mcp` and complete any
+Composio authorization shown there. The endpoint URL alone does not grant
+access; keep API keys and OAuth credentials out of `.mcp.json` and Git.
+
 ## 7. Verification checklist
 - [ ] `npm test` passes
 - [ ] FFmpeg render passes QC (1080x1920, <= 60s)
