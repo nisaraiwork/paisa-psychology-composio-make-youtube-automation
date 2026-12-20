@@ -1,0 +1,22 @@
+{
+  "name": "paisa-psychology-composio-make-youtube-automation",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Paisa Psychology - YouTube Shorts automation with human approval before upload.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "generate": "node src/automation/workflow-manager.js generate",
+    "approve": "node src/automation/workflow-manager.js approve",
+    "reject": "node src/automation/workflow-manager.js reject",
+    "render": "node src/automation/workflow-manager.js render",
+    "upload": "node src/automation/workflow-manager.js upload",
+    "report": "node src/automation/workflow-manager.js report"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0",
+    "dotenv": "^16.4.5",
+    "googleapis": "^144.0.0"
+  }
+}
