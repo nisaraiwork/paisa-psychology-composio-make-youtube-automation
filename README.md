@@ -31,37 +31,109 @@ upload/    one small file per Short (status, title, video ID) and log.txt
 The older Node.js version is still in `src/`. Its guide is `docs/NODE_VERSION.md`.
 Use only one version at a time: they do not know about each other's videos.
 
-## Setup (one time)
+## Windows setup (one time, for beginners)
 
-1. Install Python 3.10 or newer, and FFmpeg. Check them:
+Do the steps in order. After each step, check that you see the "You should see" result.
+
+### Step 1: Install Python
+
+1. Open https://www.python.org/downloads/ and download Python 3.12 or newer.
+2. Open the downloaded file.
+3. **Important:** tick the box **"Add python.exe to PATH"** at the bottom.
+4. Click **Install Now** and wait until it finishes.
+
+### Step 2: Open PowerShell
+
+PowerShell is the window where you type commands.
+
+1. Press the **Windows** key.
+2. Type `powershell` and press Enter.
+3. Copy this, paste it in the window (right-click pastes) and press Enter:
    ```
    python --version
+   ```
+
+You should see something like `Python 3.12.4`.
+If the Microsoft Store opens or you see an error, install Python again and tick the PATH box.
+
+### Step 3: Install FFmpeg
+
+FFmpeg is the free tool that makes the video.
+
+1. In PowerShell, run:
+   ```
+   winget install Gyan.FFmpeg
+   ```
+2. If it asks a question, type `Y` and press Enter.
+3. **Close PowerShell and open it again.** Without this, Windows cannot find FFmpeg.
+4. Check both tools:
+   ```
    ffmpeg -version
+   ffprobe -version
    ```
-2. Install the packages:
-   ```
-   pip install -r requirements.txt
-   ```
-3. Make your `.env` file (on Windows use `copy` in place of `cp`):
-   ```
-   cp .env.example .env
-   ```
-4. Open `.env` and fill in your keys:
 
-   | Name | Where to get it |
-   |---|---|
-   | `ANTHROPIC_API_KEY` | platform.claude.com, API keys |
-   | `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID` | elevenlabs.io, API keys and Voices |
-   | `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` | Google Cloud Console: turn on "YouTube Data API v3", then create an OAuth client |
-   | `YOUTUBE_REFRESH_TOKEN` | Google OAuth Playground, using your own client ID and secret |
+You should see a version number for both.
 
-   The YouTube token needs these two scopes:
+### Step 4: Download this project
+
+1. On the GitHub page of this project, click the green **Code** button, then **Download ZIP**.
+2. Open your Downloads folder, right-click the ZIP file and choose **Extract All**.
+3. Open the extracted folder until you can see the file `main.py`.
+4. Click the address bar at the top of that folder window, type `powershell` and press Enter.
+   A new PowerShell window opens in the right folder.
+5. Check it:
    ```
-   https://www.googleapis.com/auth/youtube.upload
-   https://www.googleapis.com/auth/youtube.readonly
+   dir main.py
    ```
-5. Put your own images (jpg or png) in `videos/backgrounds/`. One is picked at random for each video.
-   Use only images you made or have the right to use.
+
+You should see `main.py` in the list. Use this window for all the next steps.
+
+### Step 5: Install the Python packages
+
+```
+python -m pip install -r requirements.txt
+```
+
+This can take a few minutes. You should see `Successfully installed ...` at the end.
+
+### Step 6: Make your .env file
+
+`.env` is a private file on your computer. It holds your keys.
+
+1. Make the file from the example:
+   ```
+   copy .env.example .env
+   ```
+2. Open it:
+   ```
+   notepad .env
+   ```
+3. Paste each key right after the `=` sign, with no spaces and no quotes. Example with a fake key:
+   ```
+   ELEVENLABS_API_KEY=this-is-a-fake-example
+   ```
+4. Press **Ctrl + S** to save, then close Notepad.
+
+The comment above each key says where to get it.
+For the first test you only need the Claude and ElevenLabs keys.
+For the YouTube keys, follow [docs/YOUTUBE_KEYS.md](docs/YOUTUBE_KEYS.md).
+
+**Never send your `.env` file or your keys to anyone.**
+
+### Step 7: Add background images
+
+Put your own jpg or png images in the folder `videos\backgrounds`.
+One is picked at random for each video. Use only images you made or have the right to use.
+With no image, the video gets a plain blue background.
+
+### Step 8: Make your first test Short
+
+Follow [TEST_CHECKLIST.md](TEST_CHECKLIST.md).
+
+### Mac or Linux
+
+The steps are the same, but install FFmpeg with `brew install ffmpeg` (Mac) or
+`sudo apt install ffmpeg` (Ubuntu), use `python3`, and use `cp` in place of `copy`.
 
 ## Daily use
 
