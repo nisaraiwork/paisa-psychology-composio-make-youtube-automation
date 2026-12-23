@@ -13,3 +13,9 @@
 | Analytics report | Report from register only | YouTube stats call exists (getStats), not wired |
 
 Rule: a row becomes DONE only after you have seen the proof.
+
+## Python version (`main.py` + `scripts/`)
+
+| Item | State | Evidence |
+|---|---|---|
+| Script, voice, video, upload | Code written, NOT run | needs API keys + FFmpeg + one test Short |

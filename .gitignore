@@ -12,3 +12,10 @@ output/
 .DS_Store
 client_secret*.json
 token*.json
+
+# Python version
+__pycache__/
+.venv/
+upload/*
+!upload/.gitkeep
+videos/*.ass
