@@ -1,0 +1,28 @@
+{
+  "_comment": "Ye file channel ki settings rakhti hai. API keys yahan nahi, .env me likhni hain.",
+  "channel_name": "Paisa Psychology",
+  "niche": "Money psychology: paise ki aadatein, wealth mindset, financial education, behavioral economics",
+  "language": "Roman Urdu + English mix",
+  "timezone": "Asia/Karachi",
+  "schedule": ["07:00", "14:00", "19:00"],
+  "script": {
+    "min_words": 110,
+    "max_words": 140,
+    "max_hook_words": 8,
+    "banned_phrases": ["guaranteed", "get rich quick", "double your money", "risk-free", "risk free", "100% profit"]
+  },
+  "voice": {
+    "model_id": "eleven_v3",
+    "language_code": "ur"
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "max_seconds": 60,
+    "words_per_subtitle": 4
+  },
+  "youtube": {
+    "category_id": "27",
+    "ai_content_disclosure": true
+  }
+}
