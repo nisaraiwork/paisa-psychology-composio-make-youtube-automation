@@ -145,9 +145,22 @@ Never commit ".env" or API credentials to GitHub.
 
 4. Install FFmpeg
 
-Install FFmpeg for your operating system and verify:
+On Windows, install the standard Winget package (not `Gyan.FFmpeg.Shared`):
 
+```powershell
+winget install --id Gyan.FFmpeg --exact
+```
+
+Close and reopen PowerShell so it picks up PATH changes. Verify both commands:
+
+```powershell
 ffmpeg -version
+ffprobe -version
+```
+
+If either command is not found, confirm the standard `Gyan.FFmpeg` package is
+installed and that its executable directory is on `PATH`. On macOS or Linux,
+install FFmpeg with your package manager, then run the same verification commands.
 
 5. Configure Integrations
 
